@@ -38,13 +38,13 @@ document.addEventListener('submit',e=>{
  const expected={practice:14,pixel:37,color:19}[key]
  out.classList.remove('error')
  if(!input.value.trim()||Number(input.value.trim().replace('−','-'))!==expected){
- out.classList.add('error');out.textContent=key==='color'?'Try again. You’ll get there!':'Try again.'
+ out.classList.add('error');out.textContent='Try again.'
  if(key==='practice')reactBuddy(box,'sad')
  input.focus();return
  }
  if(key==='practice'){reactBuddy(box,'happy');out.textContent='Correct! It needs to rise 14°F.'}
- if(key==='pixel'){box.querySelector('.art').classList.add('won');out.textContent='Correct! You uncovered more of the picture.'}
- if(key==='color'){box.querySelector('canvas').classList.add('ready');out.textContent='Great! Let’s paint the puppy.';input.readOnly=true}
+ if(key==='pixel'){box.querySelector('.pixel').reveal();out.textContent='Correct!';input.readOnly=true}
+ if(key==='color'){box.querySelector('canvas').classList.add('ready');out.textContent='Paint the puppy!';input.readOnly=true}
 })
 document.addEventListener('change',e=>{
  if(e.target.closest('.qset')){
@@ -54,3 +54,61 @@ document.addEventListener('change',e=>{
 })
 
 const dailyQuestions=["Nora has $26 on an arcade card. Each game costs $2.40. What is the greatest number of games she can play?","A mine elevator is 28 feet below ground. It rises 12 feet, then descends 19 feet. How many feet must it rise to reach ground level?","On a number line, X is at -8 and Y is at 19. P and Q divide XY into three equal parts, with P less than Q. What is P’s position?"]
+
+// The preview starts partly solved. Only the tiles in motion need redrawing.
+function initPixelQuest(){
+ const canvas=document.querySelector('.quest .pixel')
+ if(!canvas||canvas.reveal)return
+ const img=new Image(),ctx=canvas.getContext('2d')
+ const size=canvas.width,side=16,tile=size/side,initial=96,duration=3000,pop=130
+ const order=Array.from({length:side*side},(_,i)=>i)
+ for(let i=order.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1))
+  ;[order[i],order[j]]=[order[j],order[i]]
+ }
+ let loaded=false,solved=false
+ function show(i,scale=1){
+  const x=(order[i]%side)*tile,y=Math.floor(order[i]/side)*tile
+  const d=tile*scale,inset=(tile-d)/2
+  ctx.fillStyle='#8addfc'
+  ctx.fillRect(x+inset,y+inset,d,d)
+  ctx.drawImage(img,x*img.width/size,y*img.height/size,img.width/side,img.height/side,x+inset,y+inset,d,d)
+ }
+ function finish(){
+  ctx.fillStyle='#8addfc'
+  ctx.fillRect(0,0,size,size)
+  ctx.drawImage(img,0,0,size,size)
+  canvas.dataset.state='complete'
+  canvas.setAttribute('aria-label','Picture revealed! A smiling YY Buddy with fiery hair.')
+ }
+ function play(){
+  if(reduce.matches)return finish()
+  canvas.dataset.state='revealing'
+  const start=performance.now(),step=(duration-pop)/(order.length-initial-1)
+  let first=initial
+  function frame(now){
+   const elapsed=now-start
+   if(elapsed>=duration||reduce.matches||!canvas.isConnected)return finish()
+   for(let i=first;i<order.length;i++){
+    const f=(elapsed-(i-initial)*step)/pop
+    if(f<0)break
+    show(i,1-(1-Math.min(f,1))**3)
+    if(f>=1)first++
+   }
+   requestAnimationFrame(frame)
+  }
+  requestAnimationFrame(frame)
+ }
+ canvas.reveal=()=>{
+  if(solved)return
+  solved=true
+  if(loaded)play()
+ }
+ img.onload=()=>{
+  for(let i=0;i<initial;i++)show(i)
+  loaded=true
+  canvas.dataset.state='ready'
+  if(solved)play()
+ }
+ img.src='/tour/assets/king198.webp'
+}

@@ -96,7 +96,7 @@ function render(restoring){
  if(saved)delete saved.dataset.restore
  if(dest){if(!dest.matches('a,button'))dest.tabIndex=-1;dest.focus({preventScroll:true})}
  window.scrollTo(0,restoring?history.state?.y||0:0)
- monitor();progress();initPaint();watchMedia();if(!restoring&&location.hash)document.getElementById(location.hash.slice(1))?.closest("section")?.scrollIntoView()
+ monitor();progress();initPaint();initPixelQuest();watchMedia();if(!restoring&&location.hash)document.getElementById(location.hash.slice(1))?.closest("section")?.scrollIntoView()
 }
 function progress(){const bar=$('.progress');if(bar)bar.style.transform=`scaleX(${Math.min(1,scrollY/Math.max(1,app.scrollHeight-innerHeight))})`}
 window.addEventListener('scroll',progress,{passive:true})
