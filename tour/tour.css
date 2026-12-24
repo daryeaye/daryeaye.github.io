@@ -1,0 +1,68 @@
+.login{position:absolute;inset:4vh 5vw auto;display:flex;gap:clamp(20px,3vw,45px);justify-content:flex-end;z-index:2}
+.login a{display:flex;align-items:center;gap:8px;font-size:clamp(.9rem,1.15vw,1.2rem);font-weight:750;padding:6px 0;color:#124651}
+.login a:hover{color:#007968;text-decoration:underline;text-underline-offset:6px}
+.hero .graph,.hero .geometry{transform:none;font:600 19px 'Space Grotesk',sans-serif;opacity:.48;width:min(26vw,395px)}
+.hero .graph{left:0;bottom:8%}.hero .geometry{right:0;top:13%}
+.hero svg text{font:inherit}
+.choose,.ending{display:flex;flex-direction:column;justify-content:center;text-align:center;gap:0;padding:6svh 0;min-height:90svh}
+.choose h2,.ending h2{padding:0 20px;margin:0 auto}
+.choose>div,.ending>div{display:grid;width:100%;grid-template-columns:1fr 1fr;gap:0}
+.side{position:relative;isolation:isolate;display:grid;place-items:center;min-height:65svh;text-align:center;overflow:hidden;--light:#7fe2cd}
+.side:before,.side:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1}
+.side:before{background:center 38%/cover url('/tour/assets/learn.webp');opacity:.32;mask-image:linear-gradient(90deg,transparent 0%,black 8%,black 40%,transparent),linear-gradient(transparent,black 25%,black 70%,transparent);mask-composite:intersect;transition:opacity .45s}
+.side.teacher:before{background-image:url('/tour/assets/teach.webp');background-position:center 18%}
+.side:last-child:before{mask-image:linear-gradient(270deg,transparent 0%,black 8%,black 40%,transparent),linear-gradient(transparent,black 25%,black 70%,transparent)}
+.side.founder:before{inset:8% auto 0 50%;transform:translateX(-50%);aspect-ratio:771/1180;background:center/contain no-repeat url('/tour/assets/portrait.webp');filter:brightness(.1);opacity:.36;mask-image:linear-gradient(90deg,transparent,black 23%,black 77%,transparent),linear-gradient(transparent,black 23%,black 66%,transparent);clip-path:polygon(0 100%,0 52%,7% 49%,27% 46%,26% 42%,22% 31%,24% 29%,23% 19%,27% 13%,37% 9%,46% 6%,57% 8%,64% 11%,69% 18%,69% 29%,71% 31%,65% 45%,91% 50%,100% 57%,100% 100%)}
+.side.teacher,.side.founder{--light:#ffdb96}
+.side:after{top:17%;background:radial-gradient(ellipse closest-side,#fffffbd9,transparent 99%);opacity:.91}
+.side strong{display:flex;align-items:center;justify-content:center;gap:.3em;margin-top:12svh;font:700 clamp(1.8rem,3.8vw,4.6rem)/1.1 'Space Grotesk',sans-serif;letter-spacing:-.055em;text-shadow:0 0 8px white,0 0 24px white,0 0 32px var(--light),0 0 55px var(--light);transition:transform .3s,color .3s}
+.side strong svg{width:.7em;height:auto}
+.side:is(:hover,:focus-visible) strong{transform:scale(1.045);color:#006f65}
+.side:is(:hover,:focus-visible):before{opacity:.5}
+.bio{display:grid;width:100%;grid-template-columns:30% 1fr;gap:5vw;padding:0 9vw 8vh 0;align-items:center}
+.bio aside{width:30vw;align-self:stretch}.bio img{border-radius:0;width:100%;height:100%;object-fit:cover;object-position:center 25%;mask-image:linear-gradient(90deg,black 54%,transparent 100%),linear-gradient(transparent,black 8%,black 85%,transparent);mask-composite:intersect}
+.student .caption{display:none}
+.practice{position:relative;padding:clamp(15px,2vw,34px) clamp(15px,2vw,34px) 66px}
+.practice.paused>*:not([data-resume]){display:none}.practice.paused{display:grid;place-items:center;min-height:330px}
+.practice .split{gap:3%}.practice .split>div{flex:1;min-width:0}
+.practice .split aside{padding:14px;font-size:.92em;text-align:center;flex:0 0 37%}
+.practice aside p{margin:.5em auto}.practice aside svg{max-height:185px;width:100%;display:block}
+.tiny{position:absolute;bottom:3px;right:10px;width:69px;aspect-ratio:3/4;pointer-events:none}
+.tiny img{position:absolute;inset:0;width:100%;height:auto}
+.practice .solve output{padding-right:60px;margin-bottom:0}.school output.error{color:#bd2b24}
+.practice .rowcheck{display:flex;gap:5px;margin:14px 0 0}
+.practice .rowcheck button{padding:9px 6px;flex:1 1 auto;line-height:1.2;font-size:clamp(12px,1vw,15px);text-transform:none}
+.practice .rowcheck button+button{color:#213b47;background:#fff;border:1px solid #c3d4d2}
+.screen:has(.daily){background:black;border:0}.school.daily{background:#050505;color:white;padding:6%}.daily p,.daily small{color:#f5f8fd}
+.daily .peppers button{background:#191919;color:#fff;border:1px solid #474747}
+.school.daily .muted{color:#fff;background:#222}
+.screen:has(.closet){position:relative}.closet{width:100%;position:relative;overflow:hidden;aspect-ratio:1620/911}
+.closet img{position:absolute;width:100%;height:100%;object-fit:fill}.closet img+img{opacity:0;transition:opacity .24s;clip-path:inset(4% 69% 30% 5%);height:103.6%;top:-.9%}
+.straw .closet img+img{opacity:1}
+.stage[data-owner=S05]{width:70%;justify-self:center}
+.screen:has(.collage){background:none;border:0;box-shadow:none;overflow:visible}
+.collage{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;align-items:center}
+.collage img{width:100%;height:auto;border-radius:8px;box-shadow:0 6px 16px #0e414318}
+.pup{width:100%;height:auto;border-radius:10px}.pup.ready{cursor:url(/tour/assets/brush.webp) 16 16,crosshair;touch-action:none}
+.coach{display:grid;grid-template-columns:1fr 1fr;gap:5%}.coach section+section{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.coach .tiny{position:relative;align-self:flex-end;width:74px;right:0}
+.coach section+section p{max-width:94%;margin:0;border-radius:16px 16px 16px 2px;background:#def1ea;padding:10px 14px}
+.coach section+section p:nth-of-type(2){align-self:flex-end;border-radius:16px 16px 2px;background:#e4edfa}
+dialog[open]{display:flex;align-items:center;justify-content:center;overflow:hidden;width:100%;height:100dvh;max-height:100dvh;padding:56px 0 8px;margin:auto;border-radius:0;background:transparent}
+dialog[open]::backdrop{background:#081e27dc}
+dialog .modalbar{position:absolute;top:9px;right:3vw}dialog .modalbar button{background:#fff;color:#12363a}
+dialog .stage{flex:none;margin:0 auto;max-width:none}
+dialog .screen,dialog .navcapture,dialog .screen>.capture,dialog .screen>video{min-width:0;max-height:none;overflow:hidden}
+dialog .stage>.caption{display:none}dialog .stage h3:not(.school h3){color:white}
+@media(max-width:760px){
+.login{justify-content:center}.side{min-height:52svh}.side strong{font-size:clamp(1.2rem,5.7vw,2rem);max-width:7em;flex-direction:column}
+.side.founder:before{max-height:44svh}.bio{grid-template-columns:30vw 1fr;gap:4vw;padding:0 5vw 10vh 0}.bio aside{align-self:start;position:sticky;top:10px}.bio img{aspect-ratio:2/3;height:auto}.bio h1{font-size:clamp(1.4rem,6vw,2rem)}
+.coach{grid-template-columns:1fr;gap:4px}.practice .split>div{width:100%}.practice .split aside{width:100%}.practice .rowcheck button{padding:8px 3px}.stage[data-owner=S05]{width:96%}
+dialog .school{font-size:16px}.collage{gap:5px}.school.quest{gap:12px}
+}
+@media(prefers-reduced-motion:reduce){.side:before,.side strong,.closet img+img{transition:none}}
+
+.screen:has(.closet),.screen:has(.capture),.screen:has(.collage){min-height:0}
+.side.student:first-child:before{background-position:76% center}
+.bio{grid-template-columns:30vw 1fr}
+@media(max-width:760px){.bio img{height:auto;object-position:center top}.login{top:12px}}
