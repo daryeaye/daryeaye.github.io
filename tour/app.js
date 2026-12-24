@@ -4,7 +4,7 @@ const icon=(d,attr='')=>`<svg viewBox="0 0 24 24" width="22" height="22" fill="n
 const arrow=icon('M4 12h16m-7-7 7 7-7 7'), back=icon('M20 12H4m7-7-7 7 7 7'),zoom=icon('M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5'),closeX=icon('M6 6l12 12M18 6 6 18')
 const brand=`<a class="brand" href="/" aria-label="XY Learning Lab home">${picture('01-0')}<span>XY Learning Lab</span></a>`
 const invite=(id,label)=>`<div class="invite"><a href="/tour/launch" class="cta" data-from="${id}">${label}${arrow}</a></div>`
-const role=(s)=>s==='student'?'Student tour':'Teacher tour'
+const role=(s)=>s==='student'?'Student view':'Teacher view'
 const cross=(s)=>s==='student'?'teacher':'student'
 const tourBtn=s=>`<a href="/tour/${s}" class="side ${s}"><strong>${s==='founder'?'Meet the founder':role(s)} ${arrow}</strong></a>`
 function home(){
@@ -12,7 +12,7 @@ function home(){
  <div class="login"><a href="https://student.xylearninglab.t-pbl.com/">Student sign in ${arrow}</a><a href="https://teacher.xylearninglab.t-pbl.com/">Teacher sign in ${arrow}</a></div>${mathDecor()}
  <div class="hero-center"><div class="bulb">${picture('01-0')}</div><h1>XY Learning Lab</h1><h2>Where math becomes <em>creative</em>, <em>meaningful</em>, and <strong>fun.</strong></h2><p>Built by a New York City math teacher, XY Learning Lab brings practice, games, projects and assessments together for middle school math.</p></div>
  <a class="scroll" href="#choose">Explore the lab${icon('M12 3v17m-7-7 7 7 7-7')}</a></section>
- <section id="choose" class="choose"><h2 tabindex="-1">Which tour would you like to take?</h2><div>${tourBtn('student')}${tourBtn('teacher')}</div></section>`
+ <section id="choose" class="choose"><h2 tabindex="-1">Which view would you like to explore?</h2><div>${tourBtn('student')}${tourBtn('teacher')}</div></section>`
 }
 const badges={T17:"AI preview · In development"}
 function section(id,j){

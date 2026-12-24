@@ -30,6 +30,7 @@
 .oneMore p{font:500 clamp(14px,1.09vw,22px)/1.5 'Segoe UI',sans-serif;margin:10px auto 18px;color:#fff}
 .oneMore>div>div{border-radius:8px;background:#232434;padding:10px;margin-top:9px;font-weight:700;display:flex;justify-content:space-between;gap:3px}
 .oneMore img{width:100%;height:auto;border-radius:12px}
+ .outfits svg{position:absolute;transform:translate(-50%,-50%);width:1.55%;fill:#fff;pointer-events:none}
 .outfits,.rewardDisplay{width:100%;position:relative;container-type:inline-size}
 .outfits img,.rewardDisplay img{display:block;width:100%;height:auto}
 .outfits span{position:absolute;transform:translateY(-50%);right:57%;width:10.5%;text-align:center;font:600 1.34cqw/1.16 'Segoe UI',sans-serif;letter-spacing:-.015em;color:#423676}
@@ -68,8 +69,8 @@
 .hero .login{flex-direction:row;align-items:center;justify-content:space-between;left:4vw;right:4vw;gap:6px}
 .hero .login a{white-space:nowrap}
 .side.teacher:before,.side.teacher:last-child:before{background-image:url('/tour/assets/mathclass.webp');background-position:center 29%;mask-image:radial-gradient(ellipse 54% 52% at 50% 48%,black 6%,#000c 44%,transparent 96%);mask-composite:add}
-.side.founder:before,.side.founder:last-child:before{clip-path:none;filter:brightness(.6) saturate(.79);opacity:.33;mask-image:radial-gradient(ellipse 50% 54% at 50% 46%,black 17%,#000b 52%,transparent 98%);mask-composite:add}
-.side.founder:hover:before{opacity:.45}
+
+
 .index>button{gap:8px}
 .practice{container-type:inline-size}
 .practice>.tiny{bottom:4px;right:3px;width:clamp(36px,8cqw,74px);z-index:3}
@@ -77,10 +78,10 @@
 .practice .split aside{padding-bottom:clamp(50px,10cqw,90px)}
 .coach section+section{background:#f6faf9;border-radius:16px;padding:12px}
 .coach .tiny{align-self:flex-end;margin-top:auto;bottom:0}
-.outfits svg{position:absolute;transform:translate(-50%,-50%);width:2.05%;top:89.43%;fill:#fff}
+
 .score-demo{position:relative;overflow:hidden;container-type:inline-size;width:100%;aspect-ratio:16/9}
 .score-demo img{display:block;width:100%;height:auto}
-.score-demo span{display:none;position:absolute;left:69.5%;top:46.47%;transform:translate(-50%,-50%);width:9%;text-align:center;font:900 4.2cqw/1.22 "Arial Black",Impact,Haettenschweiler,"Franklin Gothic Heavy",sans-serif;background:white;color:#0f172a}
+.score-demo span{display:none;position:absolute;left:68.22917%;top:46.66667%;transform:translate(-50%,-50%);width:9%;text-align:center;font-variant-numeric:tabular-nums;font:900 3.9375cqw/1.22 "Arial Black",Impact,Haettenschweiler,"Franklin Gothic Heavy",sans-serif;background:white;color:#0f172a}
 .score-demo svg{position:absolute;top:103%;width:3.15%;pointer-events:none}
 .scoring span{display:block;animation:holdPoints 2.5s linear}
 .scoring svg{animation:riseStar 1.58s cubic-bezier(.24,.52,.61,.85) calc(.5s + var(--delay)) both}
@@ -92,8 +93,54 @@
 @media(max-width:650px){.hero .login a{gap:3px;font-size:clamp(12px,3.6vw,15px)}.hero .login svg{width:16px}.practice .split aside{padding-bottom:50px}.coach .tiny{width:55px}}
 
 
-.outfits svg{width:2.68%;filter:drop-shadow(0 1px 1px #0004)}
-.side.founder:before,.side.founder:last-child:before{mask-image:radial-gradient(ellipse 50% 48% at 50% 47%,black 17%,#000c 48%,transparent 99%)}
+
+
 header nav,header nav a{transform:translateZ(0)}
 @media(max-width:760px){.index>button span{display:inline}.index>button{font-size:12px;gap:3px}.index>button svg{width:17px}.brand span{display:none}header nav a{font-size:12px;padding:7px 9px}}
 @media(max-width:365px){header{padding:0 2vw;gap:3px}.index>button{font-size:11px}.brand img{width:24px}header nav a{padding:7px 5px;font-size:11px}}
+
+/* The frame keeps the same geometry as the project previews. */
+.stage[data-owner=S01] .screen{min-height:0;aspect-ratio:16/9;grid-template-rows:minmax(0,1fr);container-type:inline-size}
+.screen .school.practice{height:100%;min-height:0;padding:0;line-height:1.32;font-size:clamp(14px,2.16cqw,22px)}
+.practice .split{height:100%;grid-template-columns:57% 43%;grid-template-rows:100%}
+.practice .split .try{padding:4cqw 3cqw 0}
+.practice .try .problem{font-size:1.16em;line-height:1.4;margin:2.25cqw 0 3cqw}
+.practice .try label{margin:0 0 2cqw}
+.practice .solve output{min-height:0;margin:1.4cqw 0 0}
+.practice .split aside{padding:1.7cqw 1.4cqw 0;font-size:.94em;border-radius:0}
+.practice .split [data-go=hint],.practice .solve button{padding:1.1cqw 2.1cqw;line-height:1.25;font-size:.95em}
+.practice .method{margin-top:1.25cqw}
+.practice .method p{margin:.65cqw 0}
+.practice .method svg{width:68%;height:20cqw;max-height:none;margin:0 0 .6cqw}
+.practice .method p:last-of-type,.practice .method strong{display:block;width:65%}
+.practice>.tiny{width:clamp(72px,16cqw,148px);bottom:.45cqw;right:.45cqw}
+@container stage (max-width:620px){
+ .practice .split .try{padding:3cqw 2.6cqw}
+ .practice .split aside{font-size:2.28cqw}
+ .practice .method svg{height:18.5cqw}
+ .practice .method p:last-of-type,.practice .method strong{width:60%}
+ .practice .try .problem{font-size:2.75cqw}
+}
+@container stage (max-width:495px){
+ .practice .split{display:block;position:relative}
+ .practice .split .try{padding:2.5cqw 3cqw;width:100%;font-size:clamp(12px,3.9cqw,16px)}
+ .practice .try .problem{font-size:1em;line-height:1.24;margin:3.3cqw 0 2cqw;width:86%}
+ .practice .solve{display:flex;align-items:center;flex-wrap:wrap;gap:1.2cqw;width:74%}
+ .practice .try label{margin:0;white-space:nowrap}
+ .practice .solve input[type=text]{font-size:16px;max-width:15cqw;padding:1.2cqw!important;margin:0 .25cqw}
+ .practice .solve output{font-size:.96em;margin:0;width:100%;line-height:1.15}
+ .practice .split aside{background:none;position:absolute;inset:0;padding:0;pointer-events:none;font-size:clamp(12px,3.8cqw,16px)}
+ .practice .split [data-go=hint]{position:absolute;right:1.5cqw;top:1.25cqw;pointer-events:auto;width:auto;min-width:0}
+ .practice .solve button{padding:1.8cqw 1.3cqw;white-space:nowrap;font-size:.9em}
+ .practice .split:has(.method[aria-hidden=false]) .try{visibility:hidden}
+ .practice .split:has(.method[aria-hidden=false]) aside{background:#fff7e2}
+ .practice .method{margin:0;padding:2.8cqw;display:grid;grid-template-columns:47% 31%;grid-template-rows:auto 1fr auto auto;line-height:1.2;text-align:left;height:100%}
+ .practice .method b{grid-column:1/3}
+ .practice .method svg{grid-column:2;grid-row:2/5;margin:auto;width:100%;height:100%}
+ .practice .method p{align-self:center}
+ .practice .method p:last-of-type,.practice .method strong{width:100%}
+ .practice>.tiny{width:min(72px,22cqw)}
+}
+.side.founder:before,.side.founder:last-child:before{inset:0;margin:auto;width:100%;height:auto;max-height:none;aspect-ratio:16/9;transform:none;clip-path:none;background:center/contain no-repeat url('/tour/assets/sketches196.webp');filter:none;opacity:.48;mask-image:radial-gradient(ellipse 51% 50% at 50% 50%,black 23%,#000c 48%,transparent 100%);mask-composite:add}
+.side.founder:is(:hover,:focus-visible):before{opacity:.66}
+

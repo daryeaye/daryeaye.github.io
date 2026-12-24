@@ -1,7 +1,7 @@
 function demo(k){
  if(k.startsWith('@')){
   const file=k.slice(1)
-  return `<video controls playsinline muted loop preload="none" poster="/tour/assets/${file}.jpg" aria-label="${clips.find(x=>x[0]===k)?.[1]||'Math'} project introduction"><source src="/tour/assets/${file}.webm" type="video/webm"><track default kind="captions" label="English" srclang="en" src="/tour/assets/${file}.vtt"></video>`
+  return `<video controls playsinline muted loop preload="none" poster="/tour/assets/${file}.jpg" aria-label="${clips.find(x=>x[0]===k)?.[1]||'Math'} project introduction"><source src="/tour/assets/${file}.webm" type="video/webm"><track kind="captions" label="English" srclang="en" src="/tour/assets/${file}.vtt"></video>`
  }
  if(!k.startsWith(':'))return picture(k)
  switch(k.slice(1)){
@@ -10,7 +10,12 @@ function demo(k){
  case 'projects':return '<div class="collage">'+['comicstrip','month','playground','poster'].map(picture).join('')+'</div>'
 
  case 'score':return scoreboard()
- case 'closet':return `<div class="outfits">${picture('widemaker193')}${Array.from({length:6},(_,i)=>`<svg aria-label="Locked" role="img" style="left:${49.48+7.89*i}%" viewBox="0 0 22 22"><circle cx="11" cy="11" r="11"/><path stroke="#303650" stroke-width="2.5" fill="none" d="M7.5 10V7a3.5 3.5 0 017 0v3"/><rect x="5" y="9" width="12" height="10" fill="#303650" rx="2"/><circle cx="11" cy="13.5" r="1.4"/></svg>`).join('')}</div>`
+
+ case 'closet':return `<div class="outfits">${picture('widemaker193')}${Array.from({length:24},(_,i)=>{
+  const x=[713,826.5,940,1054,1168,1281.5][i%6],y=[492,569.5,647,725][Math.floor(i/6)]
+  return `<svg aria-label="Locked" role="img" style="left:${x/1440*100}%;top:${y/810*100}%" viewBox="0 0 22 22"><circle cx="11" cy="11" r="11"/><g fill="none" stroke="#383343" stroke-width="1.5" stroke-linejoin="round"><path d="M7.5 10V8a3.5 3.5 0 017 0v2"/><rect x="4.5" y="10" width="13" height="8" rx="1.8"/><path d="M11 13v2" stroke-linecap="round"/></g></svg>`
+ }).join('')}</div>`
+
 
  case 'rewards':return `<div class="rewardDisplay">${picture('desk')}${picture('04-0')}</div>`
  case 'color':return paintGame()
