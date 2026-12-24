@@ -42,9 +42,59 @@ function bio(){
 function launch(){
  return `${simpleHeader}<section class="letter">
  <h1>XY Learning Lab launches in <em>Fall 2027.</em></h1>
- <p>I’m building XY Learning Lab for teachers who want more ways to help their students practice math. I’ll post news about classroom access right here.</p>
- <p>Already using XY Learning Lab?</p><div class="invite"><a class="cta" href="https://teacher.xylearninglab.t-pbl.com/">Teacher sign in ${arrow}</a><a class="textlink" href="https://student.xylearninglab.t-pbl.com/">Student sign in ${arrow}</a></div></section>`
+ <p>Want to try XY Learning Lab with your class? Leave your email and I’ll let you know when you can get started.</p>
+ <form id="launch-signup" method="post" novalidate>
+ <label for="launch-email">Email address</label>
+ <div><input id="launch-email" type="email" placeholder="you@school.org" autocomplete="email" autocapitalize="none" spellcheck="false" required maxlength="254" aria-describedby="launch-note launch-status">
+ <button class="cta" type="submit">Notify me ${arrow}</button></div>
+ <span class="launch-trap" aria-hidden="true"><label>Website<input type="text" autocomplete="off" tabindex="-1"></label></span>
+ <small id="launch-note">For adults only. I’ll use your email only for XY Learning Lab launch updates.</small>
+ </form>
+ <div id="launch-status" role="status" aria-live="polite" tabindex="-1"></div>
+ <div class="launch-links"><span>Already using XY Learning Lab?</span>
+ <a class="textlink" href="https://teacher.xylearninglab.t-pbl.com/">Teacher sign in</a>
+ <a class="textlink" href="https://student.xylearninglab.t-pbl.com/">Student sign in</a></div></section>`
 }
+document.addEventListener('submit',async e=>{
+ const form=e.target
+ if(form.id!=='launch-signup')return
+ e.preventDefault()
+ const input=form.querySelector('#launch-email'),button=form.querySelector('button'),status=form.nextElementSibling
+ if(button.disabled||form.hidden)return
+ const email=input.value.trim()
+ const invalid=()=>{
+   status.textContent='Enter a valid email address, like you@school.org.'
+   input.setAttribute('aria-invalid','true')
+   input.focus()
+ }
+ if(!input.validity.valid||!email.split('@')[1]?.includes('.'))return invalid()
+ status.textContent=''
+ input.removeAttribute('aria-invalid')
+ input.readOnly=button.disabled=true
+ const label=button.innerHTML
+ button.textContent='Saving…'
+ try{
+   const result=await fetch('https://xylearninglab.t-pbl.com/tour/launch/signup',{
+    method:'POST',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',
+    signal:AbortSignal.timeout(12000),body:new URLSearchParams({email,website:form.querySelector('.launch-trap input').value})
+   })
+   if(result.status===400)return invalid()
+   if(result.status===429){status.textContent='Please wait a minute before trying again.';return}
+   if(result.status!==204)throw Error()
+   form.reset()
+   form.hidden=true
+   status.className='joined'
+   status.innerHTML='<strong>You’re on the list!</strong>I’ll email you when XY Learning Lab opens for classroom use.'
+   status.focus({preventScroll:true})
+ }catch{status.textContent='I couldn’t confirm your signup. Please try again.'}
+ finally{button.innerHTML=label;input.readOnly=button.disabled=false}
+})
+document.addEventListener('input',e=>{
+ if(e.target.id==='launch-email'){
+   e.target.removeAttribute('aria-invalid')
+   e.target.form.nextElementSibling.textContent=''
+ }
+})
 const pages={home,student:()=>tour('student'),teacher:()=>tour('teacher'),founder:bio,launch}
 const cache=new Map(),tracked=new Map(),timers=new Map()
 let route,instance=0,lastPage=0,observer,modalSource
