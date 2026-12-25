@@ -1,3 +1,108 @@
+const teacherStories = {
+  "T01": [
+    "Lesson Selection",
+    "What am I teaching tomorrow?",
+    "Teaching unit rates? I open Unit 4 and choose Find Unit Rates. I can give the class a quick exit ticket or have partners use unit prices to compare two stores in The Better Buy.",
+    "I want to plan by lesson"
+  ],
+  "T02": [
+    "Question Bank",
+    "Which problems fit my students right now?",
+    "Each problem has a difficulty rating from one to five stars, a worked example and a solution. I can offer extra support for solving equations, simplifying expressions or moving along a number line.",
+    "I want this question bank"
+  ],
+  "T04": [
+    "Differentiated Practice",
+    "One lesson, three starting levels.",
+    "I set the number of problems at each star level and how much each one counts toward the grade. Students choose Ready, Heat-Up or Full Speed. I can work with a small group while the rest of the class practices independently.",
+    "I want to set the challenge"
+  ],
+  "T03": [
+    "Assignment Modes",
+    "How should we practice today?",
+    "I can give everyone the same problems, let students choose a starting level or turn practice into a game. A project gives them time to apply the same math, and a quick assessment shows me what stuck.",
+    "I want more ways to assign practice"
+  ],
+  "T19": [
+    "Worked Examples",
+    "What can students try before they raise a hand?",
+    "A student gets −14°F and wonders why it’s wrong. They open a similar problem beside their work. The number line shows the difference between the temperature and the distance back to zero.",
+    "I want examples beside the work"
+  ],
+  "T05": [
+    "Gradebook",
+    "Which level did they try first?",
+    "Sofia started with 74 on Ready, reached 83 on Heat-Up and earned 89 on Full Speed. I can open her grade to compare all three attempts. The colored dots show the level, and IP means the work is still in progress.",
+    "I want to see every attempt"
+  ],
+  "T06": [
+    "Student Dashboard",
+    "Where can students find everything I assigned?",
+    "Students open Current Assignments to see what to work on today. Late work, projects, assessments and finished work each have their own tab.",
+    "I want one place for classwork"
+  ],
+  "T07": [
+    "Class Points",
+    "Who helped a classmate explain a tricky step?",
+    "I can give YY Points for a clear explanation, a thoughtful question or helping a partner. I can see everyone’s total at a glance and recognize the whole class, too.",
+    "I want to recognize good thinking"
+  ],
+  "T18": [
+    "Everyday Notifications · Late Work",
+    "Who caught up since I last checked?",
+    "I choose how many days late an assignment has to be before I get a notice. When students catch up, I can review their scores, summarize the outstanding notices and mark each one resolved.",
+    "I want to track late work"
+  ],
+  "T20": [
+    "Everyday Notifications · Student Messages",
+    "Which students still need a reply?",
+    "I can read a student’s question and follow up on the step that’s giving them trouble. Messages stay separate from late work and reward reminders, so I can find the conversation again.",
+    "I want to follow up with students"
+  ],
+  "T09": [
+    "Assessment Studio",
+    "What’s ready to give, and what’s ready to grade?",
+    "My exit tickets, quizzes and unit tests are together. I can finish a draft, see who has submitted an open assessment or go straight to grading when it closes.",
+    "I want to organize my assessments"
+  ],
+  "T10": [
+    "Student Scratchpad",
+    "How did they get there?",
+    "Students keep the problem in sight as they write or draw on the scratchpad. I choose which tools they can use, including read-aloud, zoom and highlighting. The tool wheel keeps those choices close at hand.",
+    "I want to see students’ thinking"
+  ],
+  "T12": [
+    "Grading and Corrections",
+    "What changed on the second try?",
+    "I can grade one question across the class and send it back for another try. Joey can open the solution, compare it with his work and explain his correction. I can set points to return automatically or review his reasoning and award them myself.",
+    "I want to offer corrections"
+  ],
+  "T13": [
+    "Math Games",
+    "Four ways to make the next problem count.",
+    "I choose a game to fit the kind of practice we need. In Pixel Quest, correct answers reveal a mystery picture a few squares at a time. In Color Quest, students unlock a new area to paint. In Boards Up, partners solve a problem and raise their boards to build a class score. In online Tic-Tac-Toe, classmates solve their own problems to earn moves. Two round wins take the match.",
+    "I want to try these games"
+  ],
+  "T15": [
+    "Project-Based Learning",
+    "What will my students make with the math?",
+    "In project-based learning, the math helps students make a decision, test an idea or solve a mystery. Partners compare unit prices to find the better buy. They use area and perimeter to design a playground that fits their space. In Pulse Detective, students measure their heart rates and graph how they change. In Geotopia, geometry clues help them solve a power outage. Every project starts with a short video, so students can see the task and get started together.",
+    "I want these math projects"
+  ],
+  "T17": [
+    "AI Tutor",
+    "What would a YY Buddy ask next?",
+    "We’re building a tutor students can open by tapping their YY Buddy. It will read the problem and its solution, then ask questions that help students find the answer. Imagine choosing a kind auntie, a strict teacher or a cool rapper to guide the conversation.",
+    "Keep me posted on the AI tutor"
+  ],
+  "T21": [
+    "Custom Question Banks",
+    "What if I want to use my own problems?",
+    "We’re planning a place to write your own problems and solutions, set the difficulty and save your bank in XY Learning Lab. You’ll be able to share a bank with the community or choose one another teacher made. We’re exploring discounts and more for teachers who contribute.",
+    "I want to build my own bank"
+  ]
+};
+
 const $=(q,p=document)=>p.querySelector(q), $$=(q,p=document)=>[...p.querySelectorAll(q)]
 const app=$('#app'),viewer=$('#viewer'),reduce=matchMedia('(prefers-reduced-motion: reduce)')
 const icon=(d,attr='')=>`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ${attr}><path d="${d}"/></svg>`
@@ -14,30 +119,34 @@ function home(){
  <a class="scroll" href="#choose">Explore the lab${icon('M12 3v17m-7-7 7 7 7-7')}</a></section>
  <section id="choose" class="choose"><h2 tabindex="-1">Which view would you like to explore?</h2><div>${tourBtn('student')}${tourBtn('teacher')}</div></section>`
 }
-const badges={T17:"AI preview · In development"}
+const badges={T17:"In development",T21:"Planned"}
 function section(id,j){
- const [name,title,body,button]=stories[id],frames=gallery[id]
- const tabs=frames.length>1?`<div class="frame-buttons" role="group" aria-label="${name} views">${frames.map(([,lbl],i)=>`<button aria-pressed="${i===0}" data-frame="${i}">${lbl}</button>`).join('')}</div>`:''
+ const [name,title,body,button]=(id.startsWith('T')?teacherStories:stories)[id],frames=gallery[id]
+ const tryIt=['S01','S02','S06','S07'].includes(id)?'<p class="try-it">(Try it)</p>':''
+ if(!frames)return `<section class="future" id="${id}" data-id="${id}" aria-labelledby="title${id}">
+ <div class="feature-title"><span class="eyebrow">${name} · ${badges[id]}</span><h2 id="title${id}">${title}</h2></div>
+ <div class="story"><p>${body}</p>${id==='T17'?buddy():''}</div>${invite(id,button)}</section>`
  return `<section class="feature" id="${id}" data-id="${id}" aria-labelledby="title${id}">
- <div class="feature-title"><span class="eyebrow">${name}</span><h2 id="title${id}">${title}</h2></div>
- <div class="stage" data-owner="${id}"><div class="bar">${tabs}<button data-zoom aria-label="Enlarge ${name}" title="Enlarge">${zoom}</button></div>
+ <div class="feature-title"><span class="eyebrow">${name}</span><h2 id="title${id}">${title}</h2>${tryIt}</div>
+ <div class="stage" data-owner="${id}"><div class="bar"><button data-zoom aria-label="Enlarge ${name}" title="Enlarge">${zoom}</button></div>
  <div class="screen" data-name="${frames[0][0]}">${demo(frames[0][0])}</div>
  <div class="caption" aria-live="polite">${frames[0][2]||''}</div></div>
- <div class="story">${badges[id]?`<strong class="badge">${badges[id]}</strong>`:''}<p>${body}</p>
- ${id==='T16'?`<p class="extra">Geotopia</p><button class="textlink" data-geo>Preview the two mysteries ${arrow}</button>`:''}
+ <div class="story"><p>${body}</p>
  ${invite(id,button)}</div></section>`
 }
 function tour(s){
- const keys=Object.keys(stories).filter(k=>k[0]===s[0].toUpperCase())
+ const entries=s==='teacher'?teacherStories:stories
+ const keys=Object.keys(entries).filter(k=>k[0]===s[0].toUpperCase())
  return `<header>${brand}<nav aria-label="Perspective">${['student','teacher'].map(r=>`<a href="/tour/${r}" ${s===r?'aria-current="page"':''}>${role(r)}</a>`).join('')}</nav>
- <div class="index"><button data-index-open aria-expanded="false" aria-label="Browse features"><span>Features</span>${icon('M4 6H20M4 12H20M4 18H20')}</button><div hidden>${keys.map((k,j)=>`<a href="#${k}">${stories[k][0]}</a>`).join('')}</div></div><div class="progress"></div></header>
- <div class="features">${keys.map(section).join('')}</div>
+ <div class="index"><button data-index-open aria-expanded="false" aria-label="Browse features"><span>Features</span>${icon('M4 6H20M4 12H20M4 18H20')}</button><div hidden>${keys.map((k,j)=>`<a href="#${k}">${entries[k][0]}</a>`).join('')}</div></div><div class="progress"></div></header>
+ <div class="features">${keys.filter(k=>gallery[k]).map(section).join('')}
+ ${s==='teacher'?`<div class="upcoming">${keys.filter(k=>!gallery[k]).map(section).join('')}</div>`:''}</div>
  <section class="ending"><h2>${s==='student'?'Want to see how a teacher sets this up?':'Want to see how that feels from a student’s desk?'}</h2><div>${tourBtn(cross(s))}${tourBtn("founder")}</div></section>`
 }
 const returnLink=`<a class="return" href="/" data-return>${back} Back to XY Learning Lab</a>`
 const simpleHeader=`<div class="simple">${brand}${returnLink}</div>`
 function bio(){
- return `${simpleHeader}<article class="bio" data-id="F01"><aside><img src="/tour/assets/portrait.webp" alt="Xinlin Dwyane Ye" width="771" height="1180"></aside><div><span class="eyebrow">Meet the founder</span><h1>${founder[0]}</h1>${founder.slice(1).map(x=>`<p>${x}</p>`).join('')}${invite('F01','See launch plans')}</div></article>`
+ return `${simpleHeader}<article class="bio" data-id="F01"><aside><img src="/tour/assets/portrait.webp" alt="XY Learning Lab founder" width="771" height="1180"></aside><div><span class="eyebrow">Meet the founder</span><h1>${founder[0]}</h1>${founder.slice(1).map(x=>`<p>${x}</p>`).join('')}${invite('F01','See launch plans')}</div></article>`
 }
 function launch(){
  return `${simpleHeader}<section class="letter">
@@ -160,13 +269,12 @@ function putBack(){
  viewer.replaceChildren();modalSource=null;document.body.classList.remove('locked')
  watchMedia();if(origin.isConnected)origin.focus({preventScroll:true})
 }
-function openView(origin,geoMode){
- const wrap=geoMode?document.createElement('div'):origin.closest('.stage')
- let placeholder
- if(geoMode){
- wrap.className='stage';wrap.dataset.geoSet='1'
- wrap.innerHTML=`<h3>Geotopia</h3><div class="frame-buttons">${geo.map(([,s],i)=>`<button data-frame="${i}" aria-pressed="${i===0}">${s}</button>`).join('')}</div><div class="screen">${picture('roles')}</div><div class="caption">${geo[0][2]}</div>`
- }else{placeholder=document.createElement('div');placeholder.style.height=wrap.offsetHeight+'px';placeholder.className='stage';wrap.replaceWith(placeholder)}
+function openView(origin){
+ const wrap=origin.closest('.stage')
+ const placeholder=document.createElement('div')
+ placeholder.style.height=wrap.offsetHeight+'px'
+ placeholder.className='stage'
+ wrap.replaceWith(placeholder)
  modalSource={wrap,placeholder,origin}
  viewer.innerHTML=`<div class="modalbar"><button aria-label="Close enlarged view" data-close>${closeX} Close</button></div>`
  viewer.append(wrap);viewer.showModal();document.body.classList.add('locked');fitView();watchMedia()
@@ -190,17 +298,7 @@ document.addEventListener('click',e=>{
  }
  if(d.from){count(d.from,'feature_view');count(d.from,'launch_open')}
  go(b.pathname,b)
- }else if('frame'in d){
- const stage=b.closest('.stage'),id=stage.dataset.owner||stage.closest('[data-id]')?.dataset.id||modalSource?.origin.closest('[data-id]')?.dataset.id
- const list=stage.dataset.geoSet?geo:gallery[id], [src,,desc]=list[Number(d.frame)],screen=$('.screen',stage)
- if(b.getAttribute('aria-pressed')==='true')return
- $$('[data-frame]',stage).forEach(btn=>btn.setAttribute('aria-pressed',btn===b))
- window.speechSynthesis?.cancel()
- if(!stage.saved)stage.saved=new Map()
- if(screen.dataset.name?.startsWith(':'))stage.saved.set(screen.dataset.name,screen.firstElementChild)
- if(stage.saved.has(src))screen.replaceChildren(stage.saved.get(src));else screen.innerHTML=demo(src)
- screen.dataset.name=src;watchMedia();$('.caption',stage).textContent=desc||''
- }else if('zoom'in d||'geo'in d)openView(b,'geo'in d)
+ }else if('zoom'in d)openView(b)
  else if('close'in d)viewer.close()
  else if('indexOpen'in d){const el=b.nextElementSibling;el.hidden=!el.hidden;b.setAttribute('aria-expanded',!el.hidden)}
  else if('refresh'in d)report()

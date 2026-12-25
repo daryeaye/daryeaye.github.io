@@ -48,21 +48,6 @@
 .hero .geometry,.hero .graph{opacity:.36}
 @media(max-height:720px){.hero .geometry{right:auto;left:0;top:4%}.hero .graph{width:21vw;bottom:1%}}
 .hero h2{max-width:19em}
-.practice .split{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
-.practice .split aside{padding:6px;font-size:13px}
-.practice [data-go=hint]{min-width:0;padding:8px 4px;width:100%}
-.try{padding:6px 10px 40px 0}
-.try .problem{font-size:1em}.try .solve input{max-width:4em}
-.try .tiny{width:45px;right:0}.practice .solve output{min-height:5em;padding-right:25px}
-.levels{padding:14px}.levels h3{font-size:19px}
-.levels .choices{grid-template-columns:1fr;gap:7px}
-.levels .choices button{display:grid;grid-template-columns:1fr 1fr;gap:5px 9px;align-items:center;font-size:13px}
-.levels .choices b{text-align:left}.choices span{grid-column:1/3}
-.levels .choices strong{grid-row:1;grid-column:2;padding:5px}
-.choices small{text-align:left}
-.levels [role=status]{min-height:4.2em}
-.oneMore{grid-template-columns:1fr;justify-items:center;gap:16px}
-.oneMore img{max-width:390px}.oneMore>div{padding:0;width:94%}.oneMore p{margin-bottom:6px}
 .oneMore>div>div{padding:6px 15px}
 }
 
@@ -114,33 +99,6 @@ header nav,header nav a{transform:translateZ(0)}
 .practice .method svg{width:68%;height:20cqw;max-height:none;margin:0 auto .6cqw}
 .practice .method p:last-of-type,.practice .method strong{display:block;width:100%}
 .practice>.tiny{bottom:.45cqw;right:.45cqw}
-@container stage (max-width:620px){
- .practice .split .try{padding:3cqw 2.6cqw}
- .practice .split aside{font-size:2.28cqw}
- .practice .method svg{height:18.5cqw}
- 
- .practice .try .problem{font-size:2.75cqw}
-}
-@container stage (max-width:495px){
- .practice .split{display:block;position:relative}
- .practice .split .try{padding:2.5cqw 3cqw;width:100%;font-size:clamp(12px,3.9cqw,16px)}
- .practice .try .problem{font-size:1em;line-height:1.24;margin:3.3cqw 0 2cqw;width:86%}
- .practice .solve{display:flex;align-items:center;flex-wrap:wrap;gap:1.2cqw;width:74%}
- .practice .try label{margin:0;white-space:nowrap}
- .practice .solve input[type=text]{font-size:16px;max-width:15cqw;padding:1.2cqw!important;margin:0 .25cqw}
- .practice .solve output{font-size:.96em;margin:0;width:100%;line-height:1.15}
- .practice .split aside{background:none;position:absolute;inset:0;padding:0;pointer-events:none;font-size:clamp(12px,3.8cqw,16px)}
- .practice .split [data-go=hint]{position:absolute;right:1.5cqw;top:1.25cqw;pointer-events:auto;width:auto;min-width:0}
- .practice .solve button{padding:1.8cqw 1.3cqw;white-space:nowrap;font-size:.9em}
- .practice .split:has(.method[aria-hidden=false]) .try{visibility:hidden}
- .practice .split:has(.method[aria-hidden=false]) aside{background:#fff7e2}
- .practice .method{margin:0;padding:2.8cqw;display:grid;grid-template-columns:47% 31%;grid-template-rows:auto 1fr auto auto;line-height:1.2;text-align:left;height:100%}
- .practice .method b{grid-column:1/3}
- .practice .method svg{grid-column:2;grid-row:2/5;margin:auto;width:100%;height:100%}
- .practice .method p{align-self:center}
- .practice .method p:last-of-type,.practice .method strong{width:100%}
- 
-}
 
 
 
@@ -156,14 +114,6 @@ header nav,header nav a{transform:translateZ(0)}
 /* The figure floats independently of the worked example. */
 .screen .practice>.tiny,.screen .coach .tiny{width:74px;flex:none;pointer-events:none}
 @media(max-width:650px){.screen .practice>.tiny,.screen .coach .tiny{width:55px}}
-@container stage (max-width:495px){
- .practice .split .method{grid-template-columns:36% 28% 36%;text-align:center}
- .practice .method b{grid-column:1/4;text-align:left}
- .practice .method svg{grid-column:2;grid-row:2/5}
- .practice .method p:first-of-type{grid-area:2/1/4/2;text-align:left}
- .practice .method p:last-of-type{grid-area:2/3/3/4;align-self:start;margin-top:2cqw}
- .practice .method strong{grid-area:4/1/5/2;align-self:end;text-align:left}
-}
 
 /* The frame size never depends on feedback or the selected level. */
 .stage[data-owner^="S"] .screen,.stage[data-owner=T17] .screen{
@@ -187,23 +137,6 @@ header nav,header nav a{transform:translateZ(0)}
 .oneMore h3{font-size:3.65cqw;line-height:1.15;margin:0}
 .oneMore p{font-size:2.28cqw;line-height:1.4;margin:1.65cqw 0 2.6cqw}
 .oneMore>div>div{font-size:2.3cqw;padding:1.3cqw 2cqw;margin:1.3cqw 0 0;line-height:1.4}
-@container stage (max-width:555px){
- .screen .school.quest{grid-template-columns:minmax(0,1fr) 41cqw;gap:1.5cqw;padding:2.2cqw;font-size:clamp(11.5px,3cqw,15.5px)}
- .school.quest h3{font-size:1.25em;margin-bottom:1.25cqw}
- .school.quest .problem{font-size:1em;line-height:1.22;margin:0 0 1.3cqw}
- .quest:has(.pup) .problem{font-size:1.38em;margin:2.5cqw 0}
- .quest .solve{row-gap:1.25cqw}
- .quest .solve input[type=text]{font-size:16px;max-width:16cqw;padding:.65cqw!important}
- .school.quest .solve button{font-size:1em;padding:1.45cqw 1.55cqw}
- .oneMore>div{padding:0 0 0 2cqw}
- .oneMore h3{font-size:4.1cqw}
- .oneMore p,.oneMore>div>div{font-size:3.2cqw;line-height:1.26}
- .oneMore>div>div{padding:1.7cqw}
-}
-@container stage (max-width:395px){
- .school.quest:has(.pixel) h3{display:none}
- .school.quest .solve output{font-size:.94em}
-}
 .screen .levels{font-size:clamp(13px,2.05cqw,24px);padding:2.5cqw}
 .screen .levels h3{font-size:1.52em;margin:0 0 2cqw}
 .screen .levels .choices{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.3cqw}
@@ -217,27 +150,46 @@ header nav,header nav a{transform:translateZ(0)}
 .screen .coach section+section{position:relative;padding:1.3cqw;gap:1cqw}
 .screen .coach section+section p{margin:0;padding:1.05cqw 1.3cqw}
 .screen .coach .tiny{position:absolute;bottom:.2cqw;right:.6cqw}
-@container stage (max-width:575px){
- .screen .levels{font-size:clamp(11px,3.2cqw,15px)}
- .screen .levels h3{font-size:1.12em}
- .screen .levels .choices button{font-size:1em;justify-content:space-between;min-height:24cqw}
- 
- .screen .levels .choices span,.screen .levels .choices small{display:none}
- .screen .levels .choices button::after{content:attr(data-range);color:#80500c;text-align:center;font-weight:650}
- .screen .levels .choices strong{order:1;background:#ffffffc9;text-decoration:none}
- .screen .levels:has(.levelDemo[aria-hidden=false]) h3{display:none}
- .screen .levels .levelDemo p{line-height:1.25}
- .screen .levels .levelDemo{padding:.6cqw}
- 
- .screen .levels .choices strong{font-size:.96em}
- .screen .levels .choices b{font-size:1.08em}
- .screen .levelDemo p{margin:1cqw 0;font-size:1em}
- .screen .levelDemo button{padding:1cqw 2cqw}
- .screen .levels [role=status]{font-size:.95em;line-height:1.23}
- .screen .coach{display:block;padding:1.3cqw;font-size:clamp(11px,3.25cqw,15px)}
- .screen .coach section:first-child{display:none}
- .screen .coach section+section{height:100%;justify-content:center;gap:1.5cqw;padding:1.6cqw}
- .screen .coach section+section p{max-width:86%;font-size:1em;line-height:1.23}
- .screen .coach section+section p:last-of-type{max-width:77%}
-}
 
+/* Keep the proportions of the classroom view when the device rotates. */
+.stage[data-owner] .screen{width:100%;min-height:0;aspect-ratio:16/9;grid-template-rows:minmax(0,1fr);container-type:inline-size}
+.stage[data-owner] .screen>.capture,.stage[data-owner] .screen>video{width:100%;height:100%;max-height:none;object-fit:contain}
+.stage[data-owner=T15] .screen{aspect-ratio:5/4;border:0}
+.screen .school.practice{font-size:2.2cqw}
+.screen .school.coach{font-size:2.02cqw}
+.screen .school.quest{font-size:2.2cqw}
+.screen .school.levels{font-size:2.09cqw}
+.screen .levels .choices strong{padding:1cqw .4cqw;background:white;text-decoration:none}
+.screen .levels .choices button{border-width:.25cqw;border-radius:1.4cqw}
+.screen .levelDemo button{padding:1.25cqw 2cqw}
+.screen .school input[type=text]{padding:.86cqw!important;margin-inline:.6cqw;border-radius:.9cqw}
+.screen .school button{border-radius:1cqw}
+.screen .practice .split [data-go=hint]{min-width:0;width:auto}
+.screen .practice .solve button,.screen .practice .split [data-go=hint]{padding:1.55cqw 2.2cqw}
+.screen .practice>.tiny,.screen .coach .tiny{width:9.4cqw}
+.screen .coach section+section p{border-radius:1.5cqw 1.5cqw 1.5cqw .2cqw}
+.screen .coach section+section p:nth-of-type(2){border-radius:1.5cqw 1.5cqw .2cqw 1.5cqw}
+.screen .oneMore>div>div{border-radius:1cqw}
+.feature-title .try-it{font-size:clamp(1rem,1.23vw,1.23rem);color:#ae3326;font-weight:700;margin-top:10px}
+@media(max-width:1080px){.feature-title .try-it{font-size:16px}}
+@media(max-width:650px){.feature-title .try-it{font-size:17px}.stage .screen{border-radius:10px}}
+@media(orientation:portrait){
+ .bio{display:flex;flex-direction:column;gap:32px;padding:0 0 10vh;width:min(88vw,670px)}
+ .bio aside{order:2;position:static;width:min(70%,340px);align-self:center}
+ .bio aside img{height:auto;aspect-ratio:auto}
+}
+.upcoming{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid #abc7be;margin:4vh auto 10vh;padding-top:clamp(28px,6vh,74px)}
+.future{scroll-margin-top:94px;padding:0 8%;display:flex;flex-direction:column;text-align:center;align-items:center}
+.future+.future{border-left:1px solid #abc7be}
+.future .story{flex:1;width:100%}
+.future .tiny{display:block;position:relative;width:70px;inset:auto;margin:24px auto 0}
+.future .invite{display:flex}
+.future .cta{max-width:100%}
+@media(max-width:760px){
+ .future{padding:0 5%;overflow-wrap:anywhere}
+ .future .feature-title h2{font-size:clamp(18px,4.95vw,29px)}
+ .future .story p{font-size:clamp(14px,3.45vw,17px);line-height:1.52;text-wrap:pretty;text-align:left;margin:16px 0 0}
+ .future .eyebrow{font-size:13px}
+ .future .cta{font-size:14px;padding:11px 7px;gap:4px}
+ .future .cta svg{display:none}
+}

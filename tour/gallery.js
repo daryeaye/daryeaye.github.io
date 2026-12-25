@@ -17,176 +17,91 @@ const gallery={
  "T01": [
   [
    "lessons",
-   "Lessons"
-  ],
-  [
-   "six",
-   "Problems"
+   "Lesson Selection"
   ]
  ],
  "T02": [
   [
    "six",
-   "Problem types"
-  ],
-  [
-   "wide11-2",
-   "Star settings"
-  ]
- ],
- "T03": [
-  [
-   "assignway",
-   "Assignment modes"
-  ],
-  [
-   "wides07",
-   "Worksheet"
+   "Question Bank"
   ]
  ],
  "T04": [
   [
    "wide11-2",
-   "Level settings"
-  ],
+   "Differentiated Practice"
+  ]
+ ],
+ "T03": [
   [
-   "wides08",
-   "Student choices"
-  ],
+   "modes201",
+   "Assignment Modes"
+  ]
+ ],
+ "T19": [
   [
    "wideworkspace",
-   "Example"
+   "Worked Examples"
   ]
  ],
  "T05": [
   [
-   "wideattempt",
-   "Attempts"
-  ],
-  [
-   "gradebook",
-   "Grades"
+   "grades201",
+   "Gradebook"
   ]
  ],
  "T06": [
   [
-   "desk",
-   "Student dashboard"
+   "desk201",
+   "Student Dashboard"
   ]
  ],
  "T07": [
   [
-   "buddies",
-   "Class points"
-  ],
-  [
-   ":closet",
-   "YY Buddy"
-  ],
-  [
-   "wide04-0",
-   "Rewards"
-  ]
- ],
- "T08": [
-  [
-   "gradebook",
-   "Class summary"
+   "points201",
+   "Class Points"
   ]
  ],
  "T18": [
   [
    "notices",
-   "Late submissions"
+   "Everyday Notifications · Late Work"
+  ]
+ ],
+ "T20": [
+  [
+   "messages201",
+   "Everyday Notifications · Student Messages"
   ]
  ],
  "T09": [
   [
-   "assess",
-   "Assessments"
-  ],
-  [
-   "wide13-0",
-   "Class and dates"
-  ],
-  [
-   "wide13-2",
-   "Submissions"
+   "studio201",
+   "Assessment Studio"
   ]
  ],
  "T10": [
   [
-   "wide13-1",
-   "Student tools"
-  ],
-  [
-   "wides22",
-   "Scratchpad"
+   "pad201",
+   "Student Scratchpad"
   ]
  ],
- "T11": [
+ "T12": [
   [
-   "wide14-0",
-   "Grade by question"
+   "revision201",
+   "Grading and Corrections"
   ]
  ],
- "T12":[[":review","Teacher review"],["wide14-1","Student revision"]],
  "T13": [
   [
-   "wide15-1",
-   "Upload a picture"
-  ],
-  [
-   "wide05-1",
-   "Pixel Quest"
-  ],
-  [
-   "wide15-0",
-   "Choose a page"
-  ],
-  [
-   "wide05-0",
-   "Color Quest"
-  ]
- ],
- "T14": [
-  [
-   "wideturn",
-   "Tic-Tac-Toe"
-  ],
-  [
-   ":score",
-   "Boards Up"
+   "games201",
+   "Math Games"
   ]
  ],
  "T15": [
   [
-   "poster",
-   "Better Buy"
-  ],
-  [
-   "playground",
-   "Playground"
-  ],
-  [
-   "month",
-   "Equation Calendar"
-  ],
-  [
-   "comicstrip",
-   "Comic"
-  ]
- ],
- "T16": [
-  [
-   "@intro",
-   "Project introduction"
-  ]
- ],
- "T17": [
-  [
-   ":coach",
-   "Buddy chat"
+   "projects201",
+   "Project-Based Learning"
   ]
  ]
 }
@@ -233,3 +148,20 @@ const answer=(key,unit,action='Check answer')=>`<form class="solve" data-problem
 
 Object.assign(alt,{"lessons":"Grade 7 Unit 4 with eight lessons, Assessment Studio and Better Buy.","six":"Six unit rate problems. Two one-star, one two-star, two three-star and one four-star problem.","notices":"Late Submissions with a four-day filter, summary link, sample submissions and scores.","assess":"Assessment Studio with draft, closed and open assessments.","buddies":"A teacher’s YY panel with ten fictional students and scores between 2 and 20.","assignway":"Choose digital, print, differentiated, game or comic activities.","gradebook":"Gradebook with sample students, assignments, grades and missing work.","poster":"Better Buy poster comparing Jordan and Elena’s pencil prices at Amazon and Target.","board":"Boards Up class score, 36 points toward a class reward.","desk":"Current and late assignments on the student dashboard.","comicstrip":"A student turns a muffin problem into a comic.","playground":"A playground design with a fountain and swings.","month":"A December calendar with equations to solve."})
 for(const k of ["lessons","six","notices","assess","buddies","assignway","gradebook","poster","board","desk","comicstrip","playground","month","wides08","wide11-2","wide13-0","wide13-1","wide13-2","wide14-0","wide14-1","wide15-0","wide15-1","wideattempt","wideturn","wides22","wideworkspace","widetreasure","wide05-0","wide05-1","widemaker193","wides07","wide04-0"]){sizes[k]=[1440,810];if(k.startsWith("wide"))alt[k]=alt[k.slice(4)]}
+
+const previews201 = {
+ modes201:'Nine ways to assign work, including digital practice, games, projects and assessments.',
+ grades201:'Sofia Chen earned 89 on Full Speed. Her expanded grade shows all three levels.',
+ desk201:'Current assignments and tabs for late work, projects, assessments and completed work.',
+ points201:'Three rows of YY Buddies with class point totals between 5 and 20.',
+ messages201:'Student messages about a number line, unit prices and an example.',
+ studio201:'Seven sample assessments with draft, open, closed and graded work.',
+ pad201:'Question 5 of 10 with a proportion, open tool wheel and scratchpad.',
+ revision201:'Joey compares his original answer with the solution and explains the corrected unit rate.',
+ games201:'Clockwise from top left, Pixel Quest, Color Quest, online Tic-Tac-Toe and Boards Up.',
+ projects201:'Twenty project covers including Animal Riddle Fest, Spooky Reflections, Dream Room, Pulse Detective, America Percent Tour, Deli Hero, five Geotopia Powerfall chapters, Playground, Equation Calendar, The Better Buy, Retail Master, Fair Game, What Data Says About Us and three Lost Treasure chapters.'
+}
+for(const [key,description] of Object.entries(previews201)){
+ sizes[key]=key==='projects201'?[1800,1440]:[1440,810]
+ alt[key]=description
+}
