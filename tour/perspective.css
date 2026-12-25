@@ -170,10 +170,11 @@ header nav,header nav a{transform:translateZ(0)}
 .screen .coach section+section p{border-radius:1.5cqw 1.5cqw 1.5cqw .2cqw}
 .screen .coach section+section p:nth-of-type(2){border-radius:1.5cqw 1.5cqw .2cqw 1.5cqw}
 .screen .oneMore>div>div{border-radius:1cqw}
-.feature-title .try-it{font-size:clamp(1rem,1.23vw,1.23rem);color:#ae3326;font-weight:700;margin-top:10px}
+.feature-title .try-it{font-size:clamp(1rem,1.23vw,1.23rem);color:#ae3326;font-weight:700;letter-spacing:normal;white-space:nowrap}
 @media(max-width:1080px){.feature-title .try-it{font-size:16px}}
 @media(max-width:650px){.feature-title .try-it{font-size:17px}.stage .screen{border-radius:10px}}
 @media(orientation:portrait){
+ .stage>.bar:has(>[data-zoom]:only-child){display:none}
  .bio{display:flex;flex-direction:column;gap:32px;padding:0 0 10vh;width:min(88vw,670px)}
  .bio aside{order:2;position:static;width:min(70%,340px);align-self:center}
  .bio aside img{height:auto;aspect-ratio:auto}

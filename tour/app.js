@@ -122,12 +122,12 @@ function home(){
 const badges={T17:"In development",T21:"Planned"}
 function section(id,j){
  const [name,title,body,button]=(id.startsWith('T')?teacherStories:stories)[id],frames=gallery[id]
- const tryIt=['S01','S02','S06','S07'].includes(id)?'<p class="try-it">(Try it)</p>':''
+ const tryIt=['S01','S02','S06','S07'].includes(id)?'&nbsp;<span class="try-it">(Try it!)</span>':''
  if(!frames)return `<section class="future" id="${id}" data-id="${id}" aria-labelledby="title${id}">
  <div class="feature-title"><span class="eyebrow">${name} · ${badges[id]}</span><h2 id="title${id}">${title}</h2></div>
  <div class="story"><p>${body}</p>${id==='T17'?buddy():''}</div>${invite(id,button)}</section>`
  return `<section class="feature" id="${id}" data-id="${id}" aria-labelledby="title${id}">
- <div class="feature-title"><span class="eyebrow">${name}</span><h2 id="title${id}">${title}</h2>${tryIt}</div>
+ <div class="feature-title"><span class="eyebrow">${name}</span><h2 id="title${id}">${title}${tryIt}</h2></div>
  <div class="stage" data-owner="${id}"><div class="bar"><button data-zoom aria-label="Enlarge ${name}" title="Enlarge">${zoom}</button></div>
  <div class="screen" data-name="${frames[0][0]}">${demo(frames[0][0])}</div>
  <div class="caption" aria-live="polite">${frames[0][2]||''}</div></div>
