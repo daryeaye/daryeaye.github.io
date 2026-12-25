@@ -7,103 +7,28 @@ const gallery={
  S03:[[':challenge','Daily Challenge']],
  S04:[[':closet','My buddy']],
  S05:[[':rewards','Reward list']],
- S14:[['desk','Student dashboard']],
+ S14:[['desk201','Student dashboard']],
  S06:[[':pixel','Reveal the picture']],
  S07:[[':color','Color the scene']],
  S08:[['wideturn','Tic-Tac-Toe']],
  S09:[[':score','Class score']],
  S10:[[':projects','Projects']],S11:[['@intro','Project introduction']],S12:[['widetreasure','Lost Treasure']],S13:[[':coach','Buddy chat']],
 
- "T01": [
-  [
-   "lessons",
-   "Lesson Selection"
-  ]
- ],
- "T02": [
-  [
-   "six",
-   "Question Bank"
-  ]
- ],
- "T04": [
-  [
-   "wide11-2",
-   "Differentiated Practice"
-  ]
- ],
- "T03": [
-  [
-   "modes201",
-   "Assignment Modes"
-  ]
- ],
- "T19": [
-  [
-   "wideworkspace",
-   "Worked Examples"
-  ]
- ],
- "T05": [
-  [
-   "grades201",
-   "Gradebook"
-  ]
- ],
- "T06": [
-  [
-   "desk201",
-   "Student Dashboard"
-  ]
- ],
- "T07": [
-  [
-   "points201",
-   "Class Points"
-  ]
- ],
- "T18": [
-  [
-   "notices",
-   "Everyday Notifications · Late Work"
-  ]
- ],
- "T20": [
-  [
-   "messages201",
-   "Everyday Notifications · Student Messages"
-  ]
- ],
- "T09": [
-  [
-   "studio201",
-   "Assessment Studio"
-  ]
- ],
- "T10": [
-  [
-   "pad201",
-   "Student Scratchpad"
-  ]
- ],
- "T12": [
-  [
-   "revision201",
-   "Grading and Corrections"
-  ]
- ],
- "T13": [
-  [
-   "games201",
-   "Math Games"
-  ]
- ],
- "T15": [
-  [
-   "projects201",
-   "Project-Based Learning"
-  ]
- ]
+ T01:[["lessons", "Lesson Selection"]],
+ T02:[["six", "Question Bank"]],
+ T04:[["wide11-2", "Differentiated Practice"]],
+ T03:[["modes203", "Assignment Modes"]],
+ T22:[["worksheet203", "Worksheet Mode"]],
+ T19:[["wideworkspace", "Student Workspace"]],
+ T05:[["grades201", "Gradebook"]],
+ T07:[["points201", "Class Points"]],
+ T18:[["notices", "Notifications · Late Work"]],
+ T20:[["messages201", "Notifications · Student Messages"]],
+ T09:[["studio201", "Assessment Studio"]],
+ T10:[["pad201", "Assessment · Student Scratchpad"]],
+ T12:[["corrections203", "Grading and Corrections"]],
+ T13:[["games201", "Math Activities"]],
+ T15:[["projects203", "Project-Based Learning"]]
 }
 const alt={workspace:'A temperature problem, typed work and an example with a number line. All three assignment actions sit together.',
  '03-1':'A temperature problem starting at 7°F beside a worked example starting at 6°F and a number line.',
@@ -149,19 +74,20 @@ const answer=(key,unit,action='Check answer')=>`<form class="solve" data-problem
 Object.assign(alt,{"lessons":"Grade 7 Unit 4 with eight lessons, Assessment Studio and Better Buy.","six":"Six unit rate problems. Two one-star, one two-star, two three-star and one four-star problem.","notices":"Late Submissions with a four-day filter, summary link, sample submissions and scores.","assess":"Assessment Studio with draft, closed and open assessments.","buddies":"A teacher’s YY panel with ten fictional students and scores between 2 and 20.","assignway":"Choose digital, print, differentiated, game or comic activities.","gradebook":"Gradebook with sample students, assignments, grades and missing work.","poster":"Better Buy poster comparing Jordan and Elena’s pencil prices at Amazon and Target.","board":"Boards Up class score, 36 points toward a class reward.","desk":"Current and late assignments on the student dashboard.","comicstrip":"A student turns a muffin problem into a comic.","playground":"A playground design with a fountain and swings.","month":"A December calendar with equations to solve."})
 for(const k of ["lessons","six","notices","assess","buddies","assignway","gradebook","poster","board","desk","comicstrip","playground","month","wides08","wide11-2","wide13-0","wide13-1","wide13-2","wide14-0","wide14-1","wide15-0","wide15-1","wideattempt","wideturn","wides22","wideworkspace","widetreasure","wide05-0","wide05-1","widemaker193","wides07","wide04-0"]){sizes[k]=[1440,810];if(k.startsWith("wide"))alt[k]=alt[k.slice(4)]}
 
-const previews201 = {
- modes201:'Nine ways to assign work, including digital practice, games, projects and assessments.',
+const tourPreviews = {
+ modes203:'Single Digital Assignment, Worksheet Generator, Differentiated Assignment, Pixel Quest, Color Quest, Boards Up, Tic-Tac-Toe, YY Comic-Con and Assessment Studio.',
+ worksheet203:'Printed Lesson 4-2 worksheet with a notebook price comparison, a printer rate table and a question about bottles filled per hour.',
  grades201:'Sofia Chen earned 89 on Full Speed. Her expanded grade shows all three levels.',
  desk201:'Current assignments and tabs for late work, projects, assessments and completed work.',
  points201:'Three rows of YY Buddies with class point totals between 5 and 20.',
  messages201:'Student messages about a number line, unit prices and an example.',
  studio201:'Seven sample assessments with draft, open, closed and graded work.',
  pad201:'Question 5 of 10 with a proportion, open tool wheel and scratchpad.',
- revision201:'Joey compares his original answer with the solution and explains the corrected unit rate.',
+ corrections203:'The teacher sees correction statuses beside Joey’s revised work. He changed 27.5 to 22 miles per gallon by dividing 55 miles by 2.5 gallons.',
  games201:'Clockwise from top left, Pixel Quest, Color Quest, online Tic-Tac-Toe and Boards Up.',
- projects201:'Twenty project covers including Animal Riddle Fest, Spooky Reflections, Dream Room, Pulse Detective, America Percent Tour, Deli Hero, five Geotopia Powerfall chapters, Playground, Equation Calendar, The Better Buy, Retail Master, Fair Game, What Data Says About Us and three Lost Treasure chapters.'
+ projects203:'Animal Riddle Fest, Spooky Reflections, Dream Room, Lucky Number Bingo, Pulse Detective, America Percent Tour, Geotopia Powerfall, Deli Hero, The Better Buy, Retail Master, Playground, Equation Calendar, What Data Says About Us, Fair Game, Geotopia Lost Treasure and Sticker Collection.'
 }
-for(const [key,description] of Object.entries(previews201)){
- sizes[key]=key==='projects201'?[1800,1440]:[1440,810]
+for(const [key,description] of Object.entries(tourPreviews)){
+ sizes[key]=key==='projects203'?[1280,1280]:['worksheet203','corrections203'].includes(key)?[1600,900]:[1440,810]
  alt[key]=description
 }

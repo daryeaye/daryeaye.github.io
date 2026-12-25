@@ -154,7 +154,7 @@ header nav,header nav a{transform:translateZ(0)}
 /* Keep the proportions of the classroom view when the device rotates. */
 .stage[data-owner] .screen{width:100%;min-height:0;aspect-ratio:16/9;grid-template-rows:minmax(0,1fr);container-type:inline-size}
 .stage[data-owner] .screen>.capture,.stage[data-owner] .screen>video{width:100%;height:100%;max-height:none;object-fit:contain}
-.stage[data-owner=T15] .screen{aspect-ratio:5/4;border:0}
+.stage[data-owner=T15] .screen{aspect-ratio:1/1;border:0}
 .screen .school.practice{font-size:2.2cqw}
 .screen .school.coach{font-size:2.02cqw}
 .screen .school.quest{font-size:2.2cqw}
