@@ -18,7 +18,7 @@ const gallery={
  T02:[["six", "Question Bank"]],
  T04:[["wide11-2", "Differentiated Practice"]],
  T03:[["modes203", "Assignment Modes"]],
- T22:[["worksheet203", "Worksheet Mode"]],
+ T22:[[":worksheet", "Worksheet Mode"]],
  T19:[["wideworkspace", "Student Workspace"]],
  T05:[["grades201", "Gradebook"]],
  T07:[["points201", "Class Points"]],

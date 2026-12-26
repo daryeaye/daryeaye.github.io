@@ -5,6 +5,10 @@ function demo(k){
  }
  if(!k.startsWith(':'))return picture(k)
  switch(k.slice(1)){
+ case 'worksheet':return `<div class="worksheet-preview" role="region" aria-label="Compare Rates and Unit Rates. Scroll through both worksheet pages." tabindex="0">
+  <img src="/tour/assets/worksheet204-1.webp" width="1600" height="2112" loading="lazy" draggable="false" alt="Page 1 of 2. Problems 1–9 compare unit prices, printer speeds and other rates.">
+  <img src="/tour/assets/worksheet204-2.webp" width="1600" height="2112" loading="lazy" draggable="false" alt="Page 2 of 2. Problems 10–16 include a bus trip and a graph of hourly rental costs.">
+ </div>`
  case 'practice':return workspace()
  case 'coach':return chatPreview()
  case 'projects':return '<div class="collage">'+['comicstrip','month','playground','poster'].map(picture).join('')+'</div>'
