@@ -180,7 +180,9 @@ header nav,header nav a{transform:translateZ(0)}
 @media(orientation:portrait){
  .stage>.bar:has(>[data-zoom]:only-child){display:none}
  .bio{display:flex;flex-direction:column;gap:32px;padding:0 0 10vh;width:min(88vw,670px)}
- .bio aside{order:2;position:static;width:min(70%,340px);align-self:center}
+ .bio aside{order:2;position:static;width:min(70%,340px);align-self:center;
+  -webkit-mask-image:linear-gradient(to right,transparent,black 15%);
+  mask-image:linear-gradient(to right,transparent,black 15%)}
  .bio aside img{height:auto;aspect-ratio:auto}
 }
 .upcoming{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid #abc7be;margin:4vh auto 0;padding-top:clamp(28px,6vh,74px)}
