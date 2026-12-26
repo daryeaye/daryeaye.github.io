@@ -25,7 +25,7 @@ const gallery={
  T18:[["notices", "Notifications · Late Work"]],
  T20:[["messages201", "Notifications · Student Messages"]],
  T09:[["studio201", "Assessment Studio"]],
- T10:[["pad201", "Assessment · Student Scratchpad"]],
+ T10:[["pad204", "Assessment · Student Scratchpad"]],
  T12:[["corrections203", "Grading and Corrections"]],
  T13:[["games201", "Math Activities"]],
  T15:[["projects203", "Project-Based Learning"]]
@@ -64,6 +64,7 @@ const alt={workspace:'A temperature problem, typed work and an example with a nu
 Object.assign(sizes,{maker193:[1384,780],finish193:[650,438],dash193:[1440,930]})
 Object.assign(alt,{maker193:'YY Buddy wearing a straw hat beside the headwear collection.',finish193:'Excellent! Assignment complete. A happy YY Buddy offers the Daily Challenge.',dash193:'Student dashboard with three current assignments, one late assignment, projects, assessments and 125 YY Points.'})
 function picture(k){
+ if(k==='pad204' && matchMedia('(prefers-reduced-motion: reduce)').matches)k='pad201'
  const [w,h]=sizes[k]
  return `<img class="capture" width="${w}" height="${h}" src="/tour/assets/${k}.webp" loading="${k==='01-0'?'eager':'lazy'}" alt="${alt[k]||''}">`
 }
@@ -83,6 +84,7 @@ const tourPreviews = {
  messages201:'Student messages about a number line, unit prices and an example.',
  studio201:'Seven sample assessments with draft, open, closed and graded work.',
  pad201:'Question 5 of 10 with a proportion, open tool wheel and scratchpad.',
+ pad204:'The tool wheel opens and closes between the proportion on the left and the student’s work on the right.',
  corrections203:'The teacher sees correction statuses beside Joey’s revised work. He changed 27.5 to 22 miles per gallon by dividing 55 miles by 2.5 gallons.',
  games201:'Clockwise from top left, Pixel Quest, Color Quest, online Tic-Tac-Toe and Boards Up.',
  projects203:'Animal Riddle Fest, Spooky Reflections, Dream Room, Lucky Number Bingo, Pulse Detective, America Percent Tour, Geotopia Powerfall, Deli Hero, The Better Buy, Retail Master, Playground, Equation Calendar, What Data Says About Us, Fair Game, Geotopia Lost Treasure and Sticker Collection.'

@@ -140,7 +140,8 @@ function tour(s){
  return `<header>${brand}<nav aria-label="Perspective">${['student','teacher'].map(r=>`<a href="/tour/${r}" ${s===r?'aria-current="page"':''}>${role(r)}</a>`).join('')}</nav>
  <div class="index"><button data-index-open aria-expanded="false" aria-label="Browse features"><span>Features</span>${icon('M4 6H20M4 12H20M4 18H20')}</button><div hidden>${keys.map((k,j)=>`<a href="#${k}">${entries[k][0]}</a>`).join('')}</div></div><div class="progress"></div></header>
  <div class="features">${keys.filter(k=>gallery[k]).map(section).join('')}
- ${s==='teacher'?`<div class="upcoming">${keys.filter(k=>!gallery[k]).map(section).join('')}</div>`:''}</div>
+ ${s==='teacher'?`<div class="upcoming">${keys.filter(k=>!gallery[k]).map(section).join('')}</div>
+ <p class="founder-note">I test XY Learning Lab every day. I’ll keep listening to your feedback, improving the tools you use and adding new features to meet your students’ needs.</p>`:''}</div>
  <section class="ending"><h2>${s==='student'?'Want to see how a teacher sets this up?':'See practice from a student’s desk.'}</h2><div>${tourBtn(cross(s))}${tourBtn("founder")}</div></section>`
 }
 const returnLink=`<a class="return" href="/" data-return>${back} Back to XY Learning Lab</a>`
